@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="description" content="Treino Fácil: acompanhamento de treinos, alimentação e evolução pessoal.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>Treino Fácil</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">TF</div><div><strong>Treino Fácil</strong><small>Seu projeto de evolução</small></div></div>
+    <button id="installBtn" class="install-btn" hidden>Instalar app</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">OLÁ, PABLO JONAS</span>
+        <h1>Consistência<br><em>gera resultados.</em></h1>
+        <p>Seu espaço para treinar, se alimentar melhor e acompanhar sua evolução.</p>
+      </div>
+      <div class="hero-icon" aria-hidden="true">🏋️</div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><span>Peso atual</span><strong id="currentWeight">90,0 <small>kg</small></strong><small class="muted">Meta inicial: 85 kg</small></article>
+      <article class="stat-card"><span>Objetivo</span><strong>−5 <small>kg</small></strong><small class="muted">Meta gradual</small></article>
+      <article class="stat-card"><span>Rotina</span><strong>5 <small>dias</small></strong><small class="muted">Terça a sábado</small></article>
+    </section>
+
+    <nav class="tabs" aria-label="Seções do aplicativo">
+      <button class="tab active" data-tab="inicio">Visão geral</button>
+      <button class="tab" data-tab="treinos">Treinos</button>
+      <button class="tab" data-tab="alimentacao">Alimentação</button>
+      <button class="tab" data-tab="evolucao">Evolução</button>
+    </nav>
+
+    <section id="inicio" class="panel active">
+      <div class="section-heading"><div><span class="eyebrow">SEU PLANO</span><h2>Semana de treino</h2></div><span class="pill">Readaptação</span></div>
+      <div id="weekOverview" class="week-list"></div>
+      <div class="notice"><strong>Comece com calma</strong><p>Após um ano parado, use cargas leves a moderadas, priorize a técnica e evite treinar até a falha nas primeiras semanas.</p></div>
+      <div class="quick-actions">
+        <button class="primary" data-go="treinos">Ver meus treinos</button>
+        <button class="secondary" data-go="evolucao">Registrar meu peso</button>
+      </div>
+    </section>
+
+    <section id="treinos" class="panel">
+      <div class="section-heading"><div><span class="eyebrow">TERÇA A SÁBADO</span><h2>Seus treinos</h2></div></div>
+      <p class="muted">A programação abaixo é uma proposta inicial de readaptação. Faça aquecimento e ajuste os exercícios com orientação do profissional da academia.</p>
+      <div id="workoutDays" class="workout-days"></div>
+    </section>
+
+    <section id="alimentacao" class="panel">
+      <div class="section-heading"><div><span class="eyebrow">ALIMENTAÇÃO ECONÔMICA</span><h2>Cardápio de exemplo</h2></div><span class="pill">4 refeições</span></div>
+      <div class="notice"><strong>Treino em jejum</strong><p>Você prefere treinar em jejum. Hidrate-se e interrompa o exercício se sentir tontura, fraqueza, tremor ou mal-estar. Jejum não é necessário para emagrecer e não oferece vantagem garantida na perda de gordura.</p></div>
+      <div id="mealList" class="meal-list"></div>
+      <h3>Lista básica de compras</h3>
+      <div class="shopping-list">
+        <label><input type="checkbox"> Ovos</label><label><input type="checkbox"> Frango</label><label><input type="checkbox"> Sardinha ou peixe</label><label><input type="checkbox"> Arroz e feijão</label><label><input type="checkbox"> Cuscuz ou aveia</label><label><input type="checkbox"> Banana e frutas da estação</label><label><input type="checkbox"> Verduras e legumes</label><label><input type="checkbox"> Batata ou macaxeira</label>
+      </div>
+      <p class="muted small">As refeições são exemplos, não uma prescrição nutricional. Quantidades e calorias devem ser individualizadas; considere sua intolerância à lactose e prefira opções sem lactose quando necessário.</p>
+    </section>
+
+    <section id="evolucao" class="panel">
+      <div class="section-heading"><div><span class="eyebrow">ACOMPANHAMENTO</span><h2>Sua evolução</h2></div></div>
+      <form id="weightForm" class="entry-form">
+        <label for="weightInput">Registrar peso (kg)</label>
+        <div class="inline-form"><input id="weightInput" type="number" min="30" max="300" step="0.1" placeholder="Ex.: 89,5" required><button class="primary" type="submit">Salvar peso</button></div>
+      </form>
+      <form id="measureForm" class="entry-form">
+        <h3>Registrar medidas (cm)</h3>
+        <div class="measure-grid">
+          <label>Cintura<input id="waistInput" type="number" min="30" max="250" step="0.1" placeholder="Opcional"></label>
+          <label>Peito<input id="chestInput" type="number" min="30" max="250" step="0.1" placeholder="Opcional"></label>
+          <label>Quadril<input id="hipInput" type="number" min="30" max="250" step="0.1" placeholder="Opcional"></label>
+        </div>
+        <button class="secondary" type="submit">Salvar medidas</button>
+      </form>
+      <div class="history-card"><h3>Histórico de peso</h3><div id="weightHistory" class="history-list"></div></div>
+      <div class="backup-actions"><button id="exportBtn" class="secondary">Exportar backup</button><label class="secondary file-label">Importar backup<input id="importInput" type="file" accept="application/json,.json"></label></div>
+      <p class="muted small">Seus registros ficam armazenados neste aparelho/navegador. Exporte um backup periodicamente para não perder seus dados.</p>
+    </section>
+  </main>
+
+  <footer><span>Treino Fácil · Versão 1.0</span><span>Feito para sua rotina</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
